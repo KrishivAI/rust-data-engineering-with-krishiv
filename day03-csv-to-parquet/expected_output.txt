@@ -1,0 +1,11 @@
+data/orders_export.csv -> out/orders_parquet (zstd)
+read 100000 rows, kept 99600, dropped 400
+wrote out/orders_parquet with zstd compression, read back:
++--------+--------+------------+
+| region | orders | revenue    |
++--------+--------+------------+
+| East   | 24967  | 26259339.0 |
+| North  | 24842  | 25964400.0 |
+| South  | 24730  | 25835328.0 |
+| West   | 25061  | 26700049.0 |
++--------+--------+------------+
