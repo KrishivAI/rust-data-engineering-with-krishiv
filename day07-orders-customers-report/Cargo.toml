@@ -1,0 +1,15 @@
+[package]
+name = "day07-orders-customers-report"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[dependencies]
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+krishiv = "0.3.2"
+
+# Built on its own, so this folder works without changing the top-level workspace.
+[workspace]

@@ -1,0 +1,12 @@
+[package]
+name = "day01-first-query"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arrow-cast.workspace = true
+futures.workspace = true
+krishiv.workspace = true
