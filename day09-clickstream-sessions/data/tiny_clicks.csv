@@ -1,0 +1,13 @@
+event_id,user_id,event_time,page
+1,alice,2026-12-01 09:00:00,/home
+2,alice,2026-12-01 09:05:00,/search
+3,bob,2026-12-01 09:10:00,/home
+4,alice,2026-12-01 09:20:00,/product
+5,bob,2026-12-01 09:12:00,/pricing
+6,alice,2026-12-01 10:30:00,/home
+7,bob,2026-12-01 09:42:00,/docs
+8,alice,2026-12-01 10:31:00,/cart
+9,bob,2026-12-01 10:13:00,/home
+10,alice,2026-12-01 14:00:00,/home
+11,bob,2026-12-01 10:15:00,/checkout
+12,alice,2026-12-01 14:02:00,/pricing
