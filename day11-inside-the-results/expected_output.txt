@@ -1,0 +1,43 @@
+product: Utf8View
+units: Int64
+revenue: Float64
+1 batch(es), 5 rows
++------------+-------+-----------+
+| product    | units | revenue   |
++------------+-------+-----------+
+| Laptop     | 6172  | 5548628.0 |
+| Phone      | 5957  | 2972543.0 |
+| Monitor    | 5921  | 1355909.0 |
+| Headphones | 5912  | 467048.0  |
+| Keyboard   | 6171  | 302379.0  |
++------------+-------+-----------+
+{
+  "products": [
+    {
+      "product": "Laptop",
+      "revenue": 5548628.0,
+      "units": 6172
+    },
+    {
+      "product": "Phone",
+      "revenue": 2972543.0,
+      "units": 5957
+    },
+    {
+      "product": "Monitor",
+      "revenue": 1355909.0,
+      "units": 5921
+    },
+    {
+      "product": "Headphones",
+      "revenue": 467048.0,
+      "units": 5912
+    },
+    {
+      "product": "Keyboard",
+      "revenue": 302379.0,
+      "units": 6171
+    }
+  ],
+  "total_units": 30133
+}
