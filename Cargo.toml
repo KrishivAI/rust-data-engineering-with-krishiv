@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["day01-first-query"]
+members = ["day01-first-query", "day05-data-quality-gate"]
 
 [workspace.package]
 edition = "2024"

@@ -1,0 +1,21 @@
+$ cargo run --release
+Checking 10000 rows in data/sales.csv
+  PASS  region is never null
+  PASS  order_id is unique
+  PASS  quantity >= 1
+  PASS  unit_price >= 0
+All 4 checks passed on 10000 rows: safe to load
+(exit code 0)
+
+$ cargo run --release -- data/sales_bad.csv
+Checking 10001 rows in data/sales_bad.csv
+  FAIL  region is never null: 1 bad row(s)
+  FAIL  order_id is unique: 1 duplicated value(s)
+  PASS  quantity >= 1
+  FAIL  unit_price >= 0: 1 bad row(s)
+3 checks failed: pipeline stopped
+(exit code 1)
+
+$ cargo run --release -- data/missing.csv
+query failed [PATH_NOT_FOUND]: Path does not exist: file:<your folder>/data/missing.csv.
+(exit code 2)
