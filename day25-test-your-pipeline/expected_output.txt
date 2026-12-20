@@ -1,0 +1,24 @@
+   Compiling day25-test-your-pipeline v0.1.0 (/home/user/day25-test-your-pipeline)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.06s
+     Running unittests src/lib.rs (target/debug/deps/day25_test_your_pipeline-bd2497c1dc3b1fae)
+
+running 2 tests
+test tests::a_renamed_column_is_a_clear_error ... ok
+test tests::three_orders_give_a_known_total ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/sessions.rs (target/debug/deps/sessions-c35c904ea6b0c999)
+
+running 2 tests
+test a_gap_of_exactly_30_minutes_keeps_the_session ... ok
+test two_users_have_three_sessions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests day25_test_your_pipeline
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
