@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = ["day01-first-query", "day05-data-quality-gate"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+krishiv = "0.3.2"
