@@ -1,0 +1,28 @@
+# An example GitHub Actions workflow for this folder.
+# To use it in your own repository, copy it to .github/workflows/tests.yml.
+# It runs `cargo test` on every push and pull request, so a change that breaks
+# a known answer shows up as a red check before anyone merges it.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: day25-test-your-pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: day25-test-your-pipeline
+      - name: Run the tests
+        run: cargo test --locked --no-fail-fast
