@@ -1,0 +1,29 @@
+# Example GitHub Actions workflow for the nightly job.
+# To use it, copy it to .github/workflows/nightly.yml in your own repository
+# (it does nothing while it sits in this folder).
+name: nightly orders job
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 02:30 UTC every night
+  workflow_dispatch: # and a button to run it by hand
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t krishiv-nightly:day27 day27-ship-it
+      - name: Run the job
+        run: |
+          mkdir -p out
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD/day27-ship-it/data:/data:ro" \
+            -v "$PWD/out:/out" \
+            krishiv-nightly:day27
+      - name: Keep the run record
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-record
+          path: out/runs

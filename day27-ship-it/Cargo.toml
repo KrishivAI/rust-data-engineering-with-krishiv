@@ -1,0 +1,31 @@
+[package]
+name = "day27-ship-it"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+# Its own workspace, so this folder builds alone (and inside Docker).
+[workspace]
+
+[dependencies]
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+# telemetry-logs: the engine's JSON log records (krishiv_session::logging).
+krishiv = { version = "0.3.2", features = ["telemetry-logs"] }
+krishiv-session = { version = "=0.3.2", default-features = false }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
+
+[[bin]]
+name = "nightly"
+path = "src/main.rs"
+
+# The build you ship: slower to compile, smaller and faster to run.
+[profile.release]
+codegen-units = 1 # one unit: the optimizer sees the whole crate
+lto = "thin"      # optimize across crates
+strip = true      # no symbols in the binary
+# panic stays "unwind": Krishiv catches a panic inside a file reader
+# and turns it into an error, which "abort" would not allow.

@@ -1,0 +1,4 @@
+# Run the nightly job at 02:30 every night (server time).
+# Install with: crontab -e, then paste the line below (one line).
+# m  h  dom mon dow  command
+30 2 * * * docker run --rm --user "$(id -u):$(id -g)" -v /srv/orders/data:/data:ro -v /srv/orders/out:/out krishiv-nightly:day27 >> /srv/orders/nightly.log 2>&1
