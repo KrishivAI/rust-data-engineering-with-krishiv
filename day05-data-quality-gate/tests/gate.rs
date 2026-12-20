@@ -40,3 +40,18 @@ fn a_missing_file_is_an_engine_error() {
     assert_eq!(code, 2);
     assert!(stderr.starts_with("query failed [PATH_NOT_FOUND]"));
 }
+
+#[test]
+fn a_missing_number_fails_its_check() {
+    let file = std::path::Path::new(env!("CARGO_TARGET_TMPDIR")).join("missing_price.csv");
+    std::fs::write(
+        &file,
+        "order_id,order_date,region,product,quantity,unit_price\n\
+         1,2026-01-13,East,Laptop,2,899.0\n\
+         2,2026-03-13,North,Phone,5,\n",
+    )
+    .expect("write the test file");
+    let (code, stdout, _) = run(file.to_str().expect("utf-8 path"));
+    assert_eq!(code, 1);
+    assert!(stdout.contains("FAIL  unit_price >= 0: 1 bad row(s)"));
+}

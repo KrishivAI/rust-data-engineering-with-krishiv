@@ -9,8 +9,8 @@ with an error code when any rule finds bad rows:
 | --- | --- |
 | `region` is never null | a missing key value |
 | `order_id` is unique | the same order sent twice |
-| `quantity >= 1` | an impossible quantity |
-| `unit_price >= 0` | a negative price |
+| `quantity >= 1` | an impossible or missing quantity |
+| `unit_price >= 0` | a negative or missing price |
 
 ## Rust you will learn
 
@@ -69,7 +69,7 @@ All three runs are in [`expected_output.txt`](expected_output.txt).
 2. `count_bad` turns each rule into a Krishiv DataFrame query with `match`:
    - `NotNull`: `filter(col(c).is_null())`
    - `Unique`: `group_by([col(c)]).agg([count_star().alias("n")]).filter(col("n").gt(lit(1)))`
-   - `AtLeast`: `filter(col(c).lt(lit(min)))`
+   - `AtLeast`: `filter(col(c).is_null().or(col(c).lt(lit(min))))`, so a missing number fails too
 
    then `count()` runs the query. Until that action, a DataFrame is only a plan.
 3. `gate` reads the CSV, runs every check, prints `PASS` or `FAIL`, and returns `Err(GateError::Failed(..))` when
@@ -78,8 +78,8 @@ All three runs are in [`expected_output.txt`](expected_output.txt).
 
 ## Tests
 
-[`tests/gate.rs`](tests/gate.rs) runs the real program on the clean file, the bad file and a missing file, and checks
-the output and the exit codes:
+[`tests/gate.rs`](tests/gate.rs) runs the real program on the clean file, the bad file, a missing file and a row with
+no price, and checks the output and the exit codes:
 
 ```sh
 cargo test --release

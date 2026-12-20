@@ -86,7 +86,7 @@ fn count_bad(check: Check, sales: &DataFrame) -> Result<u64, krishiv::Error> {
             .group_by([col(c)])
             .agg([count_star().alias("n")])
             .filter(col("n").gt(lit(1))),
-        Check::AtLeast(c, min) => sales.filter(col(c).lt(lit(min))),
+        Check::AtLeast(c, min) => sales.filter(col(c).is_null().or(col(c).lt(lit(min)))),
     };
     block_on(bad.count())
 }
