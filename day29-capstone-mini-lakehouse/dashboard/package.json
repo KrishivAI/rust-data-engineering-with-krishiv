@@ -1,0 +1,13 @@
+{
+  "name": "day29-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "Asks krishiv server for the dashboard numbers from the gold Delta table",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node dashboard.mjs" },
+  "dependencies": {
+    "@krishivai/krishiv": "0.3.1",
+    "@grpc/grpc-js": "^1.14.0",
+    "protobufjs": "^7.5.0"
+  }
+}

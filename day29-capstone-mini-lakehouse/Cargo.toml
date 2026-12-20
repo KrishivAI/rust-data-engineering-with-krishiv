@@ -1,0 +1,20 @@
+# Day 29: a mini lakehouse as one cargo workspace.
+# One crate per stage, and the code they share in a library crate.
+[workspace]
+resolver = "3"
+members = ["lakehouse", "silver", "gold", "report"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+arrow-array = { version = "60", default-features = false }
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+# The delta feature adds Delta Lake tables: format("delta") and MERGE INTO.
+krishiv = { version = "0.3.2", features = ["delta"] }
+lakehouse = { path = "lakehouse" }

@@ -1,0 +1,92 @@
+# cargo run -p silver -- 2027-01-19
+batch 2027-01-19: 6040 rows landed, 40 exact duplicates
+What happens to each row:
++--------------------------------------+--------+
+| outcome                              | orders |
++--------------------------------------+--------+
+| drop: amount missing or not a number | 25     |
+| drop: amount not positive            | 6      |
+| drop: cancelled                      | 291    |
+| drop: unknown customer               | 60     |
+| keep                                 | 5618   |
++--------------------------------------+--------+
+wrote 5618 silver rows to data/silver/orders/batch_date=2027-01-19
+
+# cargo run -p gold
+silver: 5618 orders in all batches
+created the gold Delta table (version 0)
+gold.daily_sales:
++------------+--------+--------+-----------+
+| order_date | region | orders | revenue   |
++------------+--------+--------+-----------+
+| 2027-01-19 | East   | 1216   | 245401.32 |
+| 2027-01-19 | North  | 1457   | 294483.28 |
+| 2027-01-19 | South  | 1520   | 296390.04 |
+| 2027-01-19 | West   | 1425   | 294284.06 |
++------------+--------+--------+-----------+
+
+# cargo run -p silver -- 2027-01-20
+batch 2027-01-20: 6840 rows landed, 40 exact duplicates
+What happens to each row:
++--------------------------------------+--------+
+| outcome                              | orders |
++--------------------------------------+--------+
+| drop: amount missing or not a number | 25     |
+| drop: amount not positive            | 6      |
+| drop: cancelled                      | 322    |
+| drop: unknown customer               | 74     |
+| keep                                 | 6373   |
++--------------------------------------+--------+
+wrote 6373 silver rows to data/silver/orders/batch_date=2027-01-20
+
+# cargo run -p gold
+silver: 11991 orders in all batches
+MERGE into the gold table:
++-------------------+------------------+------------------+-------------------+
+| num_affected_rows | num_updated_rows | num_deleted_rows | num_inserted_rows |
++-------------------+------------------+------------------+-------------------+
+| 8                 | 4                | 0                | 4                 |
++-------------------+------------------+------------------+-------------------+
+gold.daily_sales:
++------------+--------+--------+-----------+
+| order_date | region | orders | revenue   |
++------------+--------+--------+-----------+
+| 2027-01-19 | East   | 1273   | 257856.35 |
+| 2027-01-19 | North  | 1530   | 309939.25 |
+| 2027-01-19 | South  | 1600   | 312286.09 |
+| 2027-01-19 | West   | 1492   | 307257.88 |
+| 2027-01-20 | East   | 1322   | 267715.93 |
+| 2027-01-20 | North  | 1583   | 316565.79 |
+| 2027-01-20 | South  | 1633   | 340303.38 |
+| 2027-01-20 | West   | 1558   | 317544.57 |
++------------+--------+--------+-----------+
+
+# cargo run -p gold   (again: nothing new)
+silver: 11991 orders in all batches
+MERGE into the gold table:
++-------------------+------------------+------------------+-------------------+
+| num_affected_rows | num_updated_rows | num_deleted_rows | num_inserted_rows |
++-------------------+------------------+------------------+-------------------+
+| 0                 | 0                | 0                | 0                 |
++-------------------+------------------+------------------+-------------------+
+
+# cargo run -p report
++--------+--------+-----------+
+| region | orders | revenue   |
++--------+--------+-----------+
+| South  | 3233   | 652589.47 |
+| North  | 3113   | 626505.04 |
+| West   | 3050   | 624802.45 |
+| East   | 2595   | 525572.28 |
++--------+--------+-----------+
+
+# node dashboard/dashboard.mjs   (krishiv server running)
+┌─────────┬─────────┬────────┬─────────────┐
+│ (index) │ region  │ orders │ revenue     │
+├─────────┼─────────┼────────┼─────────────┤
+│ 0       │ 'South' │ '3233' │ '652589.47' │
+│ 1       │ 'North' │ '3113' │ '626505.04' │
+│ 2       │ 'West'  │ '3050' │ '624802.45' │
+│ 3       │ 'East'  │ '2595' │ '525572.28' │
+└─────────┴─────────┴────────┴─────────────┘
+regions: 4, revenue: 2429469.24
