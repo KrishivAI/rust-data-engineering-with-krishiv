@@ -1,0 +1,41 @@
+$ cargo run --release -- data/customers_day1.csv
+Day file: data/customers_day1.csv (1000 rows)
+Table lake/customers: not there yet
+Created the table with 1000 customers
+Table now: version 0, 1000 customers, checksum -2648342187
+
+$ cargo run --release -- data/customers_day2.csv
+Day file: data/customers_day2.csv (120 rows)
+Table lake/customers: version 0, 1000 customers
+Waiting in the file: 40 new, 80 newer
+MERGE: 80 updated, 40 inserted
+Table now: version 1, 1040 customers, checksum -37066583562
+
+$ cargo run --release -- data/customers_day2.csv
+Day file: data/customers_day2.csv (120 rows)
+Table lake/customers: version 1, 1040 customers
+Waiting in the file: 0 new, 0 newer
+Nothing to do: this file is already in the table
+Table now: version 1, 1040 customers, checksum -37066583562
+
+$ cargo run --release -- data/customers_day3.csv
+Day file: data/customers_day3.csv (60 rows)
+Table lake/customers: version 1, 1040 customers
+Waiting in the file: 15 new, 45 newer
+MERGE: 45 updated, 15 inserted
+Table now: version 2, 1055 customers, checksum -33526802287
+
+$ cargo run --release -- data/customers_day2.csv
+Day file: data/customers_day2.csv (120 rows)
+Table lake/customers: version 2, 1055 customers
+Waiting in the file: 0 new, 0 newer
+Nothing to do: this file is already in the table
+Table now: version 2, 1055 customers, checksum -33526802287
+
+$ cargo run --release -- data/customers_day1.csv
+Day file: data/customers_day1.csv (1000 rows)
+Table lake/customers: version 2, 1055 customers
+Waiting in the file: 0 new, 0 newer
+Nothing to do: this file is already in the table
+Table now: version 2, 1055 customers, checksum -33526802287
+
