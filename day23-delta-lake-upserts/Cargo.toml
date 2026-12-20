@@ -1,0 +1,16 @@
+[package]
+name = "day23-delta-lake-upserts"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+# Its own workspace, so this folder builds on its own.
+[workspace]
+
+[dependencies]
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+# The delta feature adds Delta Lake tables: write().format("delta"), delta.`path` and MERGE INTO.
+krishiv = { version = "0.3.2", features = ["delta"] }
