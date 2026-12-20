@@ -1,0 +1,16 @@
+Reading hf://datasets/gvlassis/california_housing/data/train-00000-of-00001.parquet
+Reading hf://datasets/gvlassis/california_housing/data/validation-00000-of-00001.parquet
+Reading hf://datasets/gvlassis/california_housing/data/test-00000-of-00001.parquet
+All rows:
++--------+----------+------------+-----------+
+| blocks | people   | avg_income | avg_value |
++--------+----------+------------+-----------+
+| 20640  | 29421840 | 3.871      | 2.069     |
++--------+----------+------------+-----------+
+North and south of latitude 36:
++-------+--------+-----------+
+| half  | blocks | avg_value |
++-------+--------+-----------+
+| north | 8826   | 1.937     |
+| south | 11814  | 2.167     |
++-------+--------+-----------+
