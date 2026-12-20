@@ -1,0 +1,19 @@
+[package]
+name = "day19-slow-query-clinic"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[dependencies]
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+krishiv = "0.3.2"
+
+[[bin]]
+name = "slow-query-clinic"
+path = "src/main.rs"
+
+# Day 19 builds on its own (its own Cargo.lock and target/), so it doesn't depend on the root workspace.
+[workspace]
