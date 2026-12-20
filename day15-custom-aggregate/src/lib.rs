@@ -154,6 +154,12 @@ impl GroupsAccumulator for WeightedAvgAcc {
     }
 }
 
+/// The columns of `data/orders.csv`, with fixed types.
+pub const ORDERS_SCHEMA: &str = concat!(
+    "order_id BIGINT, region STRING, product STRING, ",
+    "quantity INT, discount DOUBLE, revenue DOUBLE"
+);
+
 /// Plain average, weighted average and the SQL check, per region.
 pub const REPORT: &str = "
 SELECT region,

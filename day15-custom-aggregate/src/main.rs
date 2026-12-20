@@ -1,7 +1,7 @@
 //! Day 15: register a custom aggregate and use it per region, in SQL and in a DataFrame.
 
 use arrow_cast::pretty::pretty_format_batches;
-use day15_custom_aggregate::{CHECK, REPORT, WeightedAvg};
+use day15_custom_aggregate::{CHECK, ORDERS_SCHEMA, REPORT, WeightedAvg};
 use futures::executor::block_on;
 use krishiv::Session;
 use krishiv::arrow::array::cast::AsArray;
@@ -14,7 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .read()
         .format("csv")
         .option("header", "true")
-        .schema_ddl("order_id BIGINT, region STRING, product STRING, quantity INT, discount DOUBLE, revenue DOUBLE")?
+        .schema_ddl(ORDERS_SCHEMA)?
         .load(["data/orders.csv"]);
     block_on(orders.create_or_replace_temp_view("orders"))?;
 

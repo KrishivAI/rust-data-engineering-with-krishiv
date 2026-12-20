@@ -2,7 +2,7 @@
 //! aggregate's partial state (sum_xw, sum_w) is built and merged.
 
 use arrow_cast::pretty::pretty_format_batches;
-use day15_custom_aggregate::WeightedAvg;
+use day15_custom_aggregate::{ORDERS_SCHEMA, WeightedAvg};
 use futures::executor::block_on;
 use krishiv::Session;
 
@@ -12,7 +12,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .read()
         .format("csv")
         .option("header", "true")
-        .schema_ddl("order_id BIGINT, region STRING, product STRING, quantity INT, discount DOUBLE, revenue DOUBLE")?
+        .schema_ddl(ORDERS_SCHEMA)?
         .load(["data/orders.csv"]);
     block_on(orders.create_or_replace_temp_view("orders"))?;
     session.register_udaf(WeightedAvg)?;
