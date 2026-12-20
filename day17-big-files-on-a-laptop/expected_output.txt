@@ -1,0 +1,19 @@
+$ cargo run --release
+Exporting West orders from data/big_sales.csv ...
+     1000235 rows written
+     2001001 rows written
+     3000923 rows written
+     4000243 rows written
+Done: 4997731 rows in out/west_orders.csv (5.0 s)
+Checked: count() also says 4997731 rows
+
+$ python3 check_with_python.py
+West rows in input: 4997731  rows in export: 4997731
+
+Ctrl+C after about 3.5 s:
+Exporting West orders from data/big_sales.csv ...
+     1000235 rows written
+     2001001 rows written
+     3000923 rows written
+^CStopped by Ctrl+C after 3000923 rows; partial file removed.
+Error: "export cancelled"
