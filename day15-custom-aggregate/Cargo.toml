@@ -1,0 +1,14 @@
+[package]
+name = "day15-custom-aggregate"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[dependencies]
+arrow-cast = { version = "60", default-features = false, features = ["prettyprint"] }
+futures = "0.3"
+krishiv = "0.3.2"
